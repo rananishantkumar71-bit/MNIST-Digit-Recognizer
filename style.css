@@ -1,0 +1,373 @@
+
+/* =====================================
+   1. GLOBAL SETTINGS
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #222;
+    line-height: 1.6;
+}
+
+
+/* =====================================
+   2. HEADER AND NAVIGATION
+===================================== */
+
+header {
+    background-color: #101d35;
+    color: white;
+    padding: 18px 8%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.nav-links a:hover {
+    color: #65b5ff;
+}
+
+
+/* =====================================
+   3. HERO SECTION
+===================================== */
+
+.hero {
+    text-align: center;
+    padding: 85px 20px;
+    background: linear-gradient(135deg, #142b50, #2468a6);
+    color: white;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: 0 auto 25px;
+    font-size: 17px;
+}
+
+.hero-button {
+    display: inline-block;
+    background-color: white;
+    color: #173c68;
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero-button:hover {
+    background-color: #e4efff;
+}
+
+
+/* =====================================
+   4. RECOGNIZER SECTION
+===================================== */
+
+.recognizer-section {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.recognizer-section h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.section-description {
+    color: #666;
+    margin-bottom: 35px;
+}
+
+.recognizer-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+
+/* =====================================
+   5. CARDS
+===================================== */
+
+.card {
+    background-color: white;
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.card h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.card-description {
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   6. DRAWING CANVAS
+===================================== */
+
+#drawingCanvas {
+    display: block;
+    width: 280px;
+    height: 280px;
+    max-width: 100%;
+    background-color: black;
+    border: 3px solid #ddd;
+    border-radius: 8px;
+    margin: 0 auto 20px;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+
+/* =====================================
+   7. BUTTONS
+===================================== */
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+button {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.primary-button {
+    background-color: #1769aa;
+    color: white;
+}
+
+.primary-button:hover {
+    background-color: #10558e;
+}
+
+.secondary-button {
+    background-color: #e5e9ef;
+    color: #222;
+}
+
+.secondary-button:hover {
+    background-color: #d2d9e3;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* =====================================
+   8. IMAGE UPLOAD
+===================================== */
+
+#imageUpload {
+    display: block;
+    width: 100%;
+    margin: 20px auto;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.image-preview {
+    min-height: 280px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f4f6f9;
+    border: 2px dashed #bbb;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    padding: 10px;
+    overflow: hidden;
+}
+
+.image-preview p {
+    color: #777;
+}
+
+.image-preview img {
+    max-width: 100%;
+    max-height: 260px;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+
+/* =====================================
+   9. PREDICTION RESULT
+===================================== */
+
+.prediction-output {
+    max-width: 1000px;
+    margin: 40px auto 0;
+    padding: 30px;
+    background-color: #101d35;
+    color: white;
+    border-radius: 12px;
+}
+
+.prediction-output h2 {
+    margin-bottom: 10px;
+}
+
+#statusMessage {
+    min-height: 28px;
+    color: #c9d9ed;
+    margin-bottom: 20px;
+}
+
+.result-details {
+    display: flex;
+    justify-content: center;
+    gap: 70px;
+    flex-wrap: wrap;
+}
+
+.result-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.result-label {
+    color: #b7c9e0;
+    font-size: 14px;
+}
+
+.result-value {
+    font-size: 38px;
+    font-weight: bold;
+    color: #65b5ff;
+}
+
+
+/* =====================================
+   10. ABOUT SECTION
+===================================== */
+
+.about-section {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: white;
+}
+
+.about-section h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.about-section p {
+    max-width: 750px;
+    margin: 10px auto;
+    color: #555;
+}
+
+
+/* =====================================
+   11. FOOTER
+===================================== */
+
+footer {
+    background-color: #101d35;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   12. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 15px 5%;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 20px;
+    }
+
+    .hero {
+        padding: 60px 20px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .recognizer-section {
+        padding: 45px 5%;
+    }
+
+    .recognizer-container {
+        grid-template-columns: 1fr;
+    }
+
+    .result-details {
+        gap: 30px;
+    }
+
+}
